@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Custom Audio Player</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #111;
+            color: white;
+        }
+
+        .player {
+            margin-top: 50px;
+            padding: 20px;
+            background: #222;
+            border-radius: 10px;
+            display: inline-block;
+        }
+
+        button, input {
+            margin: 10px;
+            padding: 10px;
+            font-size: 16px;
+        }
+
+        input[type="range"] {
+            width: 200px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🎵 Custom Audio Player</h1>
+
+    <div class="player">
+        <!-- Audio -->
+        <audio id="audio">
+            <source src="audio.mp3" type="audio/mpeg">
+            Your browser does not support audio.
+        </audio>
+
+        <br>
+
+        <!-- Play / Pause -->
+        <button onclick="playAudio()">Play</button>
+        <button onclick="pauseAudio()">Pause</button>
+
+        <br>
+
+        <!-- Volume -->
+        <label>Volume:</label>
+        <input type="range" min="0" max="1" step="0.1" onchange="setVolume(this.value)">
+
+        <br>
+
+        <!-- Extra Features -->
+        <button onclick="toggleMute()">Mute/Unmute</button>
+        <button onclick="skip(-10)">⏪ Back 10s</button>
+        <button onclick="skip(10)">⏩ Forward 10s</button>
+
+        <br>
+
+        <!-- Time Display -->
+        <p id="time">0:00 / 0:00</p>
+    </div>
+
+    <script>
+        const audio = document.getElementById("audio");
+        const timeDisplay = document.getElementById("time");
+
+        // Play
+        function playAudio() {
+            audio.play();
+        }
+
+        // Pause
+        function pauseAudio() {
+            audio.pause();
+        }
+
+        // Volume
+        function setVolume(value) {
+            audio.volume = value;
+        }
+
+        // Mute / Unmute
+        function toggleMute() {
+            audio.muted = !audio.muted;
+        }
+
+        // Skip forward/back
+        function skip(seconds) {
+            audio.currentTime += seconds;
+        }
+
+        // Update Time
+        audio.addEventListener("timeupdate", () => {
+            let current = formatTime(audio.currentTime);
+            let duration = formatTime(audio.duration);
+            timeDisplay.textContent = `${current} / ${duration}`;
+        });
+
+        function formatTime(time) {
+            if (isNaN(time)) return "0:00";
+            let minutes = Math.floor(time / 60);
+            let seconds = Math.floor(time % 60);
+            if (seconds < 10) seconds = "0" + seconds;
+            return `${minutes}:${seconds}`;
+        }
+
+        // Keyboard Controls (Extra Creativity)
+        document.addEventListener("keydown", (e) => {
+            if (e.code === "Space") {
+                e.preventDefault();
+                audio.paused ? audio.play() : audio.pause();
+            }
+        });
+    </script>
+
+</body>
+</html>
